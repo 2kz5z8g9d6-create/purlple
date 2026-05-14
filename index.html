@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shorts Feed</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+        .feed-container {
+            width: 100%;
+            height: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: none;
+        }
+        .feed-container::-webkit-scrollbar {
+            display: none;
+        }
+        .video-card {
+            width: 100%;
+            height: 100%;
+            scroll-snap-align: start;
+            position: relative;
+            background: #111;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            pointer-events: auto; /* Allows users to tap YouTube's play controls */
+        }
+        .sidebar {
+            position: absolute;
+            right: 15px;
+            bottom: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            color: #fff;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .action-btn span {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        .video-meta {
+            position: absolute;
+            left: 15px;
+            bottom: 30px;
+            color: #fff;
+            z-index: 10;
+            max-width: 75%;
+            pointer-events: none;
+        }
+        .video-meta h3 {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .video-meta p {
+            font-size: 14px;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="feed-container">
+
+        <!-- Video Post 1 -->
+        <section class="video-card">
+            <iframe src="youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <div class="sidebar">
+                <button class="action-btn">❤️ <span>12K</span></button>
+                <button class="action-btn">💬 <span>142</span></button>
+            </div>
+            <div class="video-meta">
+                <h3>@feed_creator</h3>
+                <p>Check out this amazing short clip! #shorts #viral</p>
+            </div>
+        </section>
+
+        <!-- Video Post 2 -->
+        <section class="video-card">
+            <iframe src="youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <div class="sidebar">
+                <button class="action-btn">❤️ <span>45K</span></button>
+                <button class="action-btn">💬 <span>890</span></button>
+            </div>
+            <div class="video-meta">
+                <h3>@feed_creator</h3>
+                <p>Amazing content on the feed tonight. #trending</p>
+            </div>
+        </section>
+
+        <!-- Video Post 3 -->
+        <section class="video-card">
+            <iframe src="youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <div class="sidebar">
+                <button class="action-btn">❤️ <span>88K</span></button>
+                <button class="action-btn">💬 <span>2.1K</span></button>
+            </div>
+            <div class="video-meta">
+                <h3>@feed_creator</h3>
+                <p>You won't believe how this ends! #mustwatch</p>
+            </div>
+        </section>
+
+        <!-- Video Post 4 -->
+        <section class="video-card">
+            <iframe src="youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <div class="sidebar">
+                <button class="action-btn">❤️ <span>5.4K</span></button>
+                <button class="action-btn">💬 <span>99</span></button>
+            </div>
+            <div class="video-meta">
+                <h3>@feed_creator</h3>
+                <p>Pure entertainment right here. #fyp #reels</p>
+            </div>
+        </section>
+
+        <!-- Video Post 5 -->
+        <section class="video-card">
+            <iframe src="youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <div class="sidebar">
+                <button class="action-btn">❤️ <span>31K</span></button>
+                <button class="action-btn">💬 <span>541</span></button>
+            </div>
+            <div class="video-meta">
+                <h3>@feed_creator</h3>
+                <p>Epic moment caught on camera! #wow #awesome</p>
+            </div>
+        </section>
+
+        <!-- Video Post 6 -->
+        <section class="video-card">
+            <iframe src="youtube.com" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <div class="sidebar">
+                <button class="action-btn">❤️ <span>102K</span></button>
+                <button class="action-btn">💬 <span>4.7K</span></button>
+            </div>
+            <div class="video-meta">
+                <h3>@feed_creator</h3>
+                <p>Wrapping up the feed with this gem. #finale</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Intersection observer to track active iframe viewport positions
+        const iframes = document.querySelectorAll('iframe');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const iframe = entry.target;
+                let src = iframe.getAttribute('src');
+                
+                if (entry.isIntersecting) {
+                    // Turn autoplay ON when visible
+                    if (src.includes('autoplay=0')) {
+                        src = src.replace('autoplay=0', 'autoplay=1');
+                        iframe.setAttribute('src', src);
+                    }
+                } else {
+                    // Turn autoplay OFF when hidden
+                    if (src.includes('autoplay=1')) {
+                        src = src.replace('autoplay=1', 'autoplay=0');
+                        iframe.setAttribute('src', src);
+                    }
+                }
+            });
+        }, { threshold: 0.6 });
+
+        iframes.forEach(iframe => observer.observe(iframe));
+    </script>
+</body>
+</html>
